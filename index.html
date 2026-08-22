@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow | Professional To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.44.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-stream"></i>
+                    <h1>TaskFlow</h1>
+                </div>
+                <p class="subtitle">Stay organized, stay productive</p>
+            </div>
+            <div class="user-controls">
+                <button id="signOutBtn" class="btn btn-ghost btn-sm" title="Sign Out">
+                    <i class="fas fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="auth-section" id="authSection">
+                <div class="auth-card">
+                    <h2>Welcome to TaskFlow</h2>
+                    <p>Sign in to manage your tasks</p>
+                    <div class="auth-options">
+                        <button id="googleLoginBtn" class="btn btn-outline btn-google">
+                            <i class="fab fa-google"></i> Sign in with Google
+                        </button>
+                        <button id="githubLoginBtn" class="btn btn-outline btn-github">
+                            <i class="fab fa-github"></i> Sign in with GitHub
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="todo-section" id="todoSection">
+                <div class="input-area">
+                    <input type="text" id="newTaskInput" placeholder="What needs to be done?" maxlength="500" />
+                    <button id="addTaskBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <ul class="filters" id="filters">
+                    <li><button class="filter-btn active" data-filter="all">All</button></li>
+                    <li><button class="filter-btn" data-filter="active">Active</button></li>
+                    <li><button class="filter-btn" data-filter="completed">Completed</button></li>
+                </ul>
+
+                <ul class="todo-list" id="todoList">
+                    <li class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No tasks yet. Add one to get started!</p>
+                    </li>
+                </ul>
+
+                <div class="todo-footer" id="todoFooter">
+                    <span class="items-left" id="itemsLeft">0 items left</span>
+                    <button class="btn btn-ghost btn-sm" id="clearCompletedBtn">
+                        Clear completed
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>TaskFlow &copy; 2024 | Built with <i class="fas fa-heart"></i> and ☕</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
